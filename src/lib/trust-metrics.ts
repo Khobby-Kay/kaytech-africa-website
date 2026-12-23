@@ -68,7 +68,7 @@ export const servicePriceFromGhs: Record<
 
 export const academyCourseFeesGhs = {
   "web-dev-101": { from: 2800, duration: "8–12 weeks" },
-  "digital-marketing-101": { from: 2200, duration: "6–8 weeks" },
+  "digital-marketing-101": { from: 2200, duration: "8 weeks" },
   "advanced-web-marketing": { from: 4500, duration: "12 weeks" },
   "saas-development": { from: 6500, duration: "12 weeks" },
 } as const;

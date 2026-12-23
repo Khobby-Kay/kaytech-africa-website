@@ -18,7 +18,10 @@ export function AcademyCoursePageContent({ course }: Props) {
         title={course.shortTitle}
         description={course.quickAnswer}
         secondaryCta={{ label: "Academy hub", href: "/academy" }}
-        cta={{ label: "Apply", href: "#apply-form" }}
+        cta={{
+          label: course.applyCtaLabel ?? "Apply",
+          href: course.applyHref ?? "#apply-form",
+        }}
       />
 
       <section className="border-b border-hairline bg-surface-accent px-5 py-6 lg:px-20">
@@ -27,7 +30,7 @@ export function AcademyCoursePageContent({ course }: Props) {
             GHS {course.feeGhs.toLocaleString("en-GH")}
           </p>
           <p className="text-sm text-muted">
-            {course.duration} · {course.level}
+            {course.factChip ?? `${course.duration} · ${course.level}`}
           </p>
         </Container>
       </section>
@@ -122,7 +125,8 @@ export function AcademyCoursePageContent({ course }: Props) {
                   </span>
                 </div>
                 <p className="mt-2 text-sm text-muted">
-                  Starts {c.start}. Apply by {c.applyBy}.
+                  Starts {c.start}
+                  {c.end ? ` · Ends ${c.end}` : ""}. Apply by {c.applyBy}.
                 </p>
               </li>
             ))}
@@ -136,7 +140,8 @@ export function AcademyCoursePageContent({ course }: Props) {
       >
         <Container className="grid gap-10 lg:grid-cols-[1fr_1fr]">
           <p className="text-sm text-muted">
-            Ten seats per cohort. Shortlisted applicants get a call from admissions.{" "}
+            {course.seatsNote ??
+              "Ten seats per cohort. Shortlisted applicants get a call from admissions."}{" "}
             <Link href="/academy/graduate-outcomes" className="font-semibold text-primary hover:underline">
               Graduate work
             </Link>

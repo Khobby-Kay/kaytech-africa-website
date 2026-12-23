@@ -24,10 +24,30 @@ export type AcademyCourseDefinition = {
   outcomes: string[];
   syllabus: { module: string; topics: string[] }[];
   schedule: { label: string; detail: string }[];
-  cohorts: { label: string; start: string; applyBy: string; status: "open" | "waitlist" }[];
+  cohorts: {
+    label: string;
+    start: string;
+    applyBy: string;
+    status: "open" | "waitlist";
+    /** Optional end date shown on the cohort card. */
+    end?: string;
+    /** ISO 8601 start date for JSON-LD (falls back to `start`). */
+    startIso?: string;
+    /** ISO 8601 end date for JSON-LD. */
+    endIso?: string;
+    /** Explicit schema.org courseMode; inferred from the label when omitted. */
+    courseMode?: "online" | "blended" | "onsite";
+  }[];
   faqs: { question: string; answer: string }[];
   image: { src: string; alt: string };
   applyLabel: string;
+  /** Override the hero Apply button target. Defaults to the in-page form. */
+  applyHref?: string;
+  applyCtaLabel?: string;
+  /** Override the fee-row fact chip. Defaults to `{duration} · {level}`. */
+  factChip?: string;
+  /** Override the seats line above the on-page application form. */
+  seatsNote?: string;
 };
 
 const webDevFee = academyCourseFeesGhs["web-dev-101"];
@@ -129,13 +149,15 @@ export const digitalMarketingCourse: AcademyCourseDefinition = {
   path: "/academy/digital-marketing-course",
   title: "Digital Marketing 101",
   shortTitle: "Digital Marketing 101",
-  metaTitle: `Digital Marketing Course Accra & Online (2026) | GHS ${dmFee.from.toLocaleString("en-GH")} | KayTech Academy`,
-  metaDescription: `Digital Marketing 101 at KayTech Academy. ${dmFee.duration}, SEO, social, content & paid ads for Ghanaian businesses. GHS ${dmFee.from.toLocaleString("en-GH")}. Online or on-site. Apply on-site.`,
-  duration: dmFee.duration,
+  metaTitle: "Digital Marketing 101 Accra January 2027 | Hybrid Course | KayTech Academy",
+  metaDescription:
+    "Digital Marketing 101 Accra January 2027: hybrid course (Accra on-site + live online), starts Tue Jan 12. GHS 2,200, max 10 seats. Apply by Fri Jan 8, 2027.",
+  duration: "8 weeks",
   feeGhs: dmFee.from,
   delivery: ["online", "onsite"],
   level: "Beginner friendly",
-  quickAnswer: `KayTech Academy Digital Marketing 101 runs ${dmFee.duration} with Ghana-specific SEO, social content, and paid ads fundamentals. Cohort fee GHS ${dmFee.from.toLocaleString("en-GH")}. Classes are live online or on-site in Accra; max 10 students per cohort.`,
+  quickAnswer:
+    "KayTech Academy Digital Marketing 101, January 2027 cohort: starts Tue Jan 12, 2027 and ends Sat Mar 13, 2027. An 8-week course on Ghana-specific SEO, social content and paid ads fundamentals. Hybrid: Accra on-site (Accra venue shared with enrolled students) + live online, with recordings. Cohort fee GHS 2,200. Max 10 students per cohort. Applications close Fri Jan 8, 2027, 11:59 PM UTC.",
   overview: [
     "Learn how KayTech runs campaigns for local clients. search visibility, social proof, WhatsApp-friendly funnels, and measurable leads on realistic budgets.",
     "You will run a practice campaign for a Ghana SME scenario and leave with templates you can reuse for freelance clients or in-house roles.",
@@ -166,28 +188,61 @@ export const digitalMarketingCourse: AcademyCourseDefinition = {
     },
   ],
   schedule: [
-    { label: "Live sessions", detail: "Twice weekly · 90 minutes + weekly assignment review" },
+    {
+      label: "Live sessions",
+      detail:
+        "Tue 6:30–8:00 PM & Sat 10:00–11:30 AM UTC (Accra time) · 90 minutes each · 16 live sessions over 8 weeks + weekly assignment review",
+    },
+    {
+      label: "Format",
+      detail:
+        "Hybrid: Accra on-site + live online (live + recorded). Accra venue shared with enrolled students.",
+    },
+    {
+      label: "Cohort dates",
+      detail:
+        "Starts Tue Jan 12, 2027. Ends Sat Mar 13, 2027 (Capstone Showcase & Graduation). No class Sat Mar 6, Ghana Independence Day.",
+    },
+    {
+      label: "Fee & seats",
+      detail:
+        "GHS 2,200. A 40–50% deposit (GHS 880–1,100) reserves a seat; the balance is paid in 2–3 interest-free instalments. 1–2 partial scholarships. Max 10 seats (+ waitlist).",
+    },
+    {
+      label: "Key dates",
+      detail:
+        "Application deadline Fri Jan 8, 2027, 11:59 PM UTC. Deposit deadline Sun Jan 10, 2027, 11:59 PM UTC. Hybrid tech check Mon Jan 11, 2027, 6:30–7:15 PM UTC.",
+    },
     { label: "Tools", detail: "Free tiers where possible; paid tool trials optional" },
     { label: "Group work", detail: "Small teams mimic agency sprints" },
   ],
   cohorts: [
     {
-      label: "October 2026 · Hybrid",
-      start: "14 Oct 2026",
-      applyBy: "1 Oct 2026",
+      label: "January 2027 cohort · Hybrid (Accra on-site + live online)",
+      start: "Tue Jan 12, 2027",
+      end: "Sat Mar 13, 2027 (Capstone Showcase & Graduation)",
+      applyBy: "Fri Jan 8, 2027, 11:59 PM UTC",
       status: "open",
-    },
-    {
-      label: "December 2026 · Online",
-      start: "2 Dec 2026",
-      applyBy: "18 Nov 2026",
-      status: "open",
+      startIso: "2027-01-12",
+      endIso: "2027-03-13",
+      courseMode: "blended",
     },
   ],
   faqs: [
     {
+      question: "When is the January 2027 cohort?",
+      answer:
+        "The January 2027 cohort starts Tue Jan 12, 2027 and ends Sat Mar 13, 2027 with the Capstone Showcase & Graduation. Classes are on Tuesdays 6:30–8:00 PM and Saturdays 10:00–11:30 AM UTC (Accra time). Apply by Fri Jan 8, 2027, 11:59 PM UTC.",
+    },
+    {
+      question: "How do I pay, and are there scholarships?",
+      answer:
+        "The fee is GHS 2,200. A 40–50% deposit (GHS 880–1,100) reserves your seat, and the balance is paid in 2–3 interest-free instalments. There are 1–2 partial scholarships, based on your essay, a short call, need and commitment. Apply first at kaytechafrica.com/academy/apply. Payment details are shared privately after admission. See /academy/scholarships-payment-plans.",
+    },
+    {
       question: "Do I need ad spend during the course?",
-      answer: "Not required. we simulate campaigns. If you want to run live ads on your own business, instructors guide minimum test budgets (often GHS 200–500).",
+      answer:
+        "Ad spend not required — campaigns are simulated; students running live ads for their own business get guidance on GHS 200–500 test budgets.",
     },
     {
       question: "Is Meta the only platform covered?",
@@ -196,6 +251,11 @@ export const digitalMarketingCourse: AcademyCourseDefinition = {
   ],
   image: contentImages.courseMarketing,
   applyLabel: "Digital Marketing 101",
+  applyHref: "/academy/apply?course=Digital%20Marketing%20101",
+  applyCtaLabel: "Apply for January 2027",
+  factChip: "8 weeks · 16 live sessions · Beginner friendly",
+  seatsNote:
+    "Ten seats per cohort, plus a waitlist. Shortlisted applicants get a call from admissions. Applications for the January 2027 cohort close Fri Jan 8, 2027, 11:59 PM UTC.",
 };
 
 const advancedFee = academyCourseFeesGhs["advanced-web-marketing"];
@@ -387,8 +447,11 @@ export function buildCourseJsonLd(course: AcademyCourseDefinition) {
     hasCourseInstance: course.cohorts.map((c) => ({
       "@type": "CourseInstance",
       name: c.label,
-      courseMode: c.label.toLowerCase().includes("online") ? "online" : "blended",
-      startDate: c.start,
+      courseMode:
+        c.courseMode ??
+        (c.label.toLowerCase().includes("online") ? "online" : "blended"),
+      startDate: c.startIso ?? c.start,
+      ...(c.endIso ? { endDate: c.endIso } : {}),
     })),
     timeRequired: course.duration,
     educationalLevel: course.level,

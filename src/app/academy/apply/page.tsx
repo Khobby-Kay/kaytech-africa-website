@@ -12,8 +12,13 @@ import { createPageMetadata } from "@/lib/page-metadata";
 import { siteConfig } from "@/lib/site";
 
 type Props = {
-  searchParams: { course?: string };
+  searchParams: { course?: string | string[] };
 };
+
+function courseQueryValue(course?: string | string[]): string | undefined {
+  if (Array.isArray(course)) return course[0];
+  return course;
+}
 
 export const metadata: Metadata = createPageMetadata({
   title: "Apply to KayTech Academy | Admissions Form",
@@ -24,7 +29,7 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 export default function AcademyApplyPage({ searchParams }: Props) {
-  const defaultCourse = resolveAcademyApplyCourse(searchParams.course);
+  const defaultCourse = resolveAcademyApplyCourse(courseQueryValue(searchParams.course));
   const googleFormUrl = process.env.NEXT_PUBLIC_ACADEMY_GOOGLE_FORM_URL?.trim();
 
   return (
