@@ -8,9 +8,11 @@ export const metadata: Metadata = createPageMetadata({
   description: digitalMarketingCourse.metaDescription,
   path: digitalMarketingCourse.path,
   keywords: [
+    "Digital Marketing 101 Accra January 2027",
     "digital marketing course Accra",
     "digital marketing course Ghana",
     "SEO course Ghana",
+    "hybrid digital marketing course Accra",
   ],
 });
 

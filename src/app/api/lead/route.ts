@@ -9,6 +9,7 @@ type LeadPayload = {
   phone?: string;
   message?: string;
   service?: string;
+  scholarshipEssay?: string;
   // honeypot. bots fill this, humans don't
   company?: string;
 };
@@ -39,6 +40,7 @@ export async function POST(request: Request) {
   const message = (body.message || "").trim();
   const phone = (body.phone || "").trim();
   const service = (body.service || "").trim();
+  const scholarshipEssay = (body.scholarshipEssay || "").trim();
 
   if (!name || !message || (!email && !phone)) {
     return NextResponse.json(
@@ -73,6 +75,11 @@ export async function POST(request: Request) {
     ${service ? `<p><strong>Service:</strong> ${escapeHtml(service)}</p>` : ""}
     <p><strong>Message:</strong></p>
     <p>${escapeHtml(message).replace(/\n/g, "<br/>")}</p>
+    ${
+      scholarshipEssay && !message.includes(scholarshipEssay)
+        ? `<p><strong>Scholarship essay:</strong></p><p>${escapeHtml(scholarshipEssay).replace(/\n/g, "<br/>")}</p>`
+        : ""
+    }
   `;
 
   try {

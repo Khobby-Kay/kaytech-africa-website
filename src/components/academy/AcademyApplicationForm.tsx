@@ -27,6 +27,7 @@ export function AcademyApplicationForm({
     phone: "",
     course: defaultCourse,
     message: "",
+    scholarshipEssay: "",
     company: "",
   });
 
@@ -39,9 +40,12 @@ export function AcademyApplicationForm({
   }
 
   function whatsappFallback() {
+    const essay = form.scholarshipEssay.trim();
     const text = `Hi KayTech Academy, I'm ${form.name}.%0A%0ACourse: ${form.course}%0A${
       form.phone ? `Phone: ${form.phone}%0A` : ""
-    }${form.email ? `Email: ${form.email}%0A` : ""}%0A${form.message}`;
+    }${form.email ? `Email: ${form.email}%0A` : ""}%0A${form.message}${
+      essay ? `%0A%0AScholarship essay:%0A${encodeURIComponent(essay)}` : ""
+    }`;
     return `${siteConfig.contact.whatsapp}?text=${text}`;
   }
 
@@ -50,10 +54,14 @@ export function AcademyApplicationForm({
     setStatus("sending");
     setError("");
 
+    const scholarshipEssay = form.scholarshipEssay.trim();
     const payload = {
       ...form,
+      scholarshipEssay,
       service: `KayTech Academy. ${form.course}`,
-      message: `[Academy application]\nCourse: ${form.course}\n\n${form.message}`,
+      message: `[Academy application]\nCourse: ${form.course}\n\n${form.message}${
+        scholarshipEssay ? `\n\n[Scholarship essay]\n${scholarshipEssay}` : ""
+      }`,
     };
 
     try {
@@ -116,7 +124,7 @@ export function AcademyApplicationForm({
         <div>
           <h3 className="font-display text-xl font-semibold text-ink">Apply to KayTech Academy</h3>
           <p className="mt-2 text-sm text-muted">
-            Submit here. Mention scholarships or payment plans in your message.
+            Submit here. Mention scholarships or payment plans in your message, and add a short essay if you are applying for a partial scholarship.
           </p>
         </div>
       ) : null}
@@ -176,6 +184,24 @@ export function AcademyApplicationForm({
           value={form.message}
           onChange={(e) => update("message", e.target.value)}
           placeholder="Beginner or career switch? Online or on-site? Scholarship interest?"
+          className="mt-1.5 w-full rounded-xl border border-hairline bg-surface-soft px-4 py-2.5 text-ink"
+        />
+      </label>
+
+      <label className="block text-sm">
+        <span className="font-medium text-ink">
+          Partial scholarship essay{" "}
+          <span className="font-normal text-muted">(optional)</span>
+        </span>
+        <span className="mt-1 block text-xs leading-relaxed text-muted">
+          For the 1–2 partial scholarship seats: a brief statement of need and
+          commitment. Leave blank if you are not applying for a scholarship.
+        </span>
+        <textarea
+          rows={compact ? 3 : 4}
+          value={form.scholarshipEssay}
+          onChange={(e) => update("scholarshipEssay", e.target.value)}
+          placeholder="Why you need a partial scholarship, and how you will commit to the cohort."
           className="mt-1.5 w-full rounded-xl border border-hairline bg-surface-soft px-4 py-2.5 text-ink"
         />
       </label>

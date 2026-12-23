@@ -6,7 +6,12 @@ export const academyApplyPath = "/academy/apply" as const;
 /** Pre-select course on the application form (use pricing plan titles or applyLabel). */
 export function resolveAcademyApplyCourse(input?: string | null): string {
   if (!input?.trim()) return academyApplyCourseOptions[0];
-  const decoded = decodeURIComponent(input).trim();
+  let decoded = input.trim();
+  try {
+    decoded = decodeURIComponent(decoded).trim();
+  } catch {
+    decoded = input.trim();
+  }
   const exact = academyApplyCourseOptions.find(
     (c) => c.toLowerCase() === decoded.toLowerCase(),
   );
@@ -55,8 +60,8 @@ export const academyHubCohorts = [
   },
   {
     course: "Digital Marketing 101",
-    label: "Oct 2026 · Hybrid",
-    start: "14 Oct 2026",
+    label: "January 2027 cohort · Hybrid (Accra on-site + live online)",
+    start: "Tue Jan 12, 2027 · Apply by Fri Jan 8, 2027",
     href: "/academy/digital-marketing-course",
   },
 ] as const;
@@ -254,11 +259,11 @@ export const academyPricingPlans = [
     id: "digital-marketing-101",
     title: "Digital Marketing 101",
     priceLabel: `GHS ${academyCourseFeesGhs["digital-marketing-101"].from.toLocaleString("en-GH")} cohort fee`,
-    priceNote: `${academyCourseFeesGhs["digital-marketing-101"].duration} · online or on-site`,
+    priceNote: `${academyCourseFeesGhs["digital-marketing-101"].duration} · hybrid (Accra on-site + live online) · January 2027 cohort starts Tue Jan 12`,
     description:
       "SEO, social, content, and paid ads for Ghanaian SMEs. graduate with a strategy capstone and reporting templates.",
     features: [
-      "Online or on-site class",
+      "Hybrid: Accra on-site + live online",
       "Hands-on campaigns (simulated + optional live)",
       "Expert-led training",
       "Job-ready skills",
